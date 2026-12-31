@@ -2,7 +2,6 @@
 name = "inotify-sys"
 version = "0.1.8"
 edition = "2015"
-authors = ["Hanno Braun <hb@hannobraun.de>"]
 
 description = "inotify bindings for the Rust programming language"
 documentation = "https://docs.rs/inotify-sys"
