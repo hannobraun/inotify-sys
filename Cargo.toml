@@ -7,8 +7,6 @@ description = "inotify bindings for the Rust programming language"
 documentation = "https://docs.rs/inotify-sys"
 repository = "https://github.com/hannobraun/inotify-sys"
 license = "ISC"
-readme = "README.md"
-build = "build.rs"
 
 keywords = ["inotify", "linux", "freebsd", "bsd"]
 categories = ["external-ffi-bindings", "filesystem"]
