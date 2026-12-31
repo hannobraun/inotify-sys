@@ -10,7 +10,7 @@ license = "ISC"
 
 keywords = ["inotify", "linux", "freebsd", "bsd"]
 categories = ["external-ffi-bindings", "filesystem"]
-exclude = ["/.github/", ".gitignore", "/inotify-sys.sublime-project"]
+exclude = ["/.github/", ".gitignore"]
 
 [features]
 # This feature no longer changes behavior and should not be used. It is kept
