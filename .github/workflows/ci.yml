@@ -12,7 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test
+      - run: RUSTFLAGS="-D warnings" RUSTDOCFLAGS="-D warnings" cargo test
+      - run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
 
   test-freebsd:
     name: Test (FreeBSD)
@@ -29,4 +30,4 @@ jobs:
           version: "15.1"
       - run: |
           sudo pkg install -y libinotify rust
-          cargo test
+          RUSTFLAGS="-D warnings" RUSTDOCFLAGS="-D warnings" cargo test

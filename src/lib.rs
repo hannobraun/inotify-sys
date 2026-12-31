@@ -597,7 +597,7 @@ pub struct inotify_event {
 }
 
 
-extern {
+extern "C" {
     /// Creates an inotify instance
     ///
     /// If you need more flexibility, consider using [`inotify_init1`] instead.
@@ -673,7 +673,7 @@ extern {
     ///
     /// The function returns `-1` if an error occured. Otherwise, it returns a
     /// watch descriptor that can be used to remove the watch using
-    /// [`inotify_rm_watch`] or identify the watch via [`inotify_event`]'s [wd`]
+    /// [`inotify_rm_watch`] or identify the watch via [`inotify_event`]'s [`wd`]
     /// field.
     ///
     /// Please refer to the [man page] for additional details.
