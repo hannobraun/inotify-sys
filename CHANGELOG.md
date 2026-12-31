@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.9 (2026-12-31)
+
+- Fix broken link in documentation ([#35])
+
+[#35]: https://github.com/hannobraun/inotify-sys/pull/35
+
 ## v0.1.8 (2026-07-07)
 
 - Use native inotify on FreeBSD unconditionally ([#32])
