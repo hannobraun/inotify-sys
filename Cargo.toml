@@ -1,19 +1,19 @@
 [package]
-name    = "inotify-sys"
+name = "inotify-sys"
 version = "0.1.8"
 edition = "2015"
 authors = ["Hanno Braun <hb@hannobraun.de>"]
 
-description   = "inotify bindings for the Rust programming language"
+description = "inotify bindings for the Rust programming language"
 documentation = "https://docs.rs/inotify-sys"
-repository    = "https://github.com/hannobraun/inotify-sys"
-license       = "ISC"
-readme        = "README.md"
-build         = "build.rs"
+repository = "https://github.com/hannobraun/inotify-sys"
+license = "ISC"
+readme = "README.md"
+build = "build.rs"
 
-keywords   = ["inotify", "linux", "freebsd", "bsd"]
+keywords = ["inotify", "linux", "freebsd", "bsd"]
 categories = ["external-ffi-bindings", "filesystem"]
-exclude    = ["/.github/", ".gitignore", "/inotify-sys.sublime-project"]
+exclude = ["/.github/", ".gitignore", "/inotify-sys.sublime-project"]
 
 [features]
 # This feature no longer changes behavior and should not be used. It is kept
