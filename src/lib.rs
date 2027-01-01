@@ -592,8 +592,69 @@ pub struct inotify_event {
     /// > null-terminated, and may include further null bytes ('\0') to
     /// > align subsequent reads to a suitable address boundary.
     ///
-    /// The `name` field has been ommited in this struct's definition.
+    /// See [`inotify_event_with_name`] for a view that includes `name`.
     pub len: u32,
+}
+
+
+/// A borrowed view of an event including its variable-length name field.
+///
+/// Use [`inotify_event`] for the fixed-size C header. This view is packed
+/// so that a record can start at any byte offset in a buffer returned
+/// by [`read`](fn.read.html).
+/// Copy the header with [`header`](Self::header) before borrowing its fields.
+#[allow(non_camel_case_types)]
+#[repr(C, packed)]
+pub struct inotify_event_with_name {
+    header: inotify_event,
+
+    /// All `len` bytes, including any trailing nulls and padding.
+    /// Empty when the event has no name.
+    pub name: [u8],
+}
+
+impl inotify_event_with_name {
+    /// Borrows the first event, or returns `None` for an incomplete record.
+    ///
+    /// Pass only the bytes returned by [`read`](fn.read.html). To visit the
+    /// next record, advance by the size of the entire event, including
+    /// any null padding.
+    ///
+    /// ```
+    /// use inotify_sys::inotify_event_with_name;
+    /// use std::mem::size_of_val;
+    ///
+    /// # let mut buffer: &[u8] = &[0; std::mem::size_of::<inotify_sys::inotify_event>()];
+    /// while let Some(event) = inotify_event_with_name::from_buffer(buffer) {
+    ///     let name = event.name.split(|&byte| byte == 0).next().unwrap();
+    ///     println!("watch {}: {:?}", event.header().wd, name);
+    ///     buffer = &buffer[size_of_val(event)..];
+    /// }
+    /// ```
+    pub fn from_buffer(buffer: &[u8]) -> Option<&Self> {
+        let remaining = buffer.get(std::mem::size_of::<inotify_event>()..)?;
+
+        // SAFETY: The complete header is present. All its fields are
+        // integers, and the byte buffer need not be aligned for the header.
+        let header = unsafe { buffer.as_ptr().cast::<inotify_event>().read_unaligned() };
+        let len = header.len as usize;
+        if len > remaining.len() {
+            return None;
+        }
+
+        // The metadata of a DST with a trailing slice is the slice length,
+        // while its data pointer must point to the start of the header.
+        let record = std::ptr::slice_from_raw_parts(buffer.as_ptr(), len) as *const Self;
+
+        // SAFETY: The packed C layout has alignment 1 and no extra padding.
+        // The header and all len bytes belong to the same borrowed buffer.
+        Some(unsafe { &*record })
+    }
+
+    /// Copies the fixed-size header, which may be unaligned in the buffer.
+    pub fn header(&self) -> inotify_event {
+        self.header
+    }
 }
 
 
